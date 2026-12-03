@@ -1,0 +1,354 @@
+.contact-page {
+  background-color: var(--color-bg, #ffffff);
+  color: var(--color-text, #2c2c2c);
+}
+
+/* =========================================================
+   HERO DE CONTACTO
+   ========================================================= */
+.contact-hero {
+  background-color: var(--color-surface, #faf8f5);
+  border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  padding: 4.5rem 0 3.5rem;
+  text-align: center;
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold, #b5945b);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--color-text-muted, #6e6a64);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+/* =========================================================
+   BARRA DE DESTACADOS (ENVÍOS USA + ORO 14KT)
+   ========================================================= */
+.highlights-bar {
+  background-color: var(--color-dark, #1a1a1a);
+  color: #f5f2eb;
+  padding: 1.25rem 0;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+
+  .highlight-icon {
+    color: var(--color-gold, #b5945b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  span {
+    display: block;
+    font-size: 0.8rem;
+    color: #cfc9be;
+  }
+}
+
+/* =========================================================
+   GRID PRINCIPAL (INFO + FORMULARIO)
+   ========================================================= */
+.contact-main {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+  align-items: start;
+}
+
+.contact-details h2,
+.contact-form-wrapper h2 {
+  font-family: var(--font-serif, 'Georgia', serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--color-dark, #1a1a1a);
+  margin-bottom: 0.6rem;
+}
+
+.details-intro,
+.form-intro {
+  color: var(--color-text-muted, #6e6a64);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.info-card {
+  display: flex;
+  gap: 1.1rem;
+  padding: 1.35rem;
+  background-color: var(--color-surface, #faf8f5);
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-md, 4px);
+  transition: border-color var(--transition-base, 0.25s ease);
+
+  &:hover {
+    border-color: var(--color-gold, #b5945b);
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(181, 148, 91, 0.12);
+    color: var(--color-gold, #b5945b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted, #6e6a64);
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-dark, #1a1a1a);
+    line-height: 1.45;
+  }
+
+  .phone-number {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-dark, #1a1a1a);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-gold, #b5945b);
+    }
+  }
+
+  .card-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-gold, #b5945b);
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .card-note {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.83rem;
+    color: var(--color-text-muted, #6e6a64);
+  }
+}
+
+/* =========================================================
+   FORMULARIO DE CONTACTO
+   ========================================================= */
+.contact-form-wrapper {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-md, 4px);
+  padding: 2.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-dark, #1a1a1a);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: var(--radius-sm, 2px);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-gold, #b5945b);
+      box-shadow: 0 0 0 3px rgba(181, 148, 91, 0.14);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .error-msg {
+    color: #b9382c;
+    font-size: 0.78rem;
+  }
+}
+
+.submit-btn {
+  margin-top: 0.5rem;
+  padding: 0.95rem 1.75rem;
+  background-color: var(--color-dark, #1a1a1a);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm, 2px);
+  transition: background-color 0.25s ease;
+
+  &:hover {
+    background-color: var(--color-gold, #b5945b);
+  }
+}
+
+.success-banner {
+  padding: 2rem;
+  background-color: var(--color-surface, #faf8f5);
+  border: 1px solid var(--color-gold, #b5945b);
+  border-radius: var(--radius-md, 4px);
+  text-align: center;
+
+  strong {
+    display: block;
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: 1.25rem;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--color-text-muted, #6e6a64);
+    margin-bottom: 1.25rem;
+  }
+
+  .reset-btn {
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--color-dark, #1a1a1a);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    &:hover {
+      background-color: var(--color-dark, #1a1a1a);
+      color: #ffffff;
+    }
+  }
+}
+
+/* =========================================================
+   MAPA EMBEBIDO
+   ========================================================= */
+.map-section {
+  width: 100%;
+  height: 360px;
+  border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: grayscale(15%);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .contact-main {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 2.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .highlight-item {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-hero {
+    padding: 3.25rem 0 2.5rem;
+  }
+
+  .contact-form-wrapper {
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

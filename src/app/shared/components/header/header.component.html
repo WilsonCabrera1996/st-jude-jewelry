@@ -1,0 +1,114 @@
+<header class="site-header" [class.is-scrolled]="isScrolled()">
+  <!-- Barra superior sutil (se oculta al hacer scroll) -->
+  <div class="top-bar">
+    <p>Envío asegurado gratis en compras superiores a $120 • Piezas certificadas</p>
+  </div>
+
+  <!-- Barra principal de navegación -->
+  <div class="header-container">
+    <!-- Botón menú móvil (solo visible en pantallas pequeñas) -->
+    <button
+      type="button"
+      class="icon-btn mobile-menu-btn"
+      aria-label="Abrir menú"
+      (click)="toggleMobileMenu()"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Marca / Logo -->
+    <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()">
+      <span class="brand-name">St Jude</span>
+      <span class="brand-subtitle">Jewelry</span>
+    </a>
+
+    <!-- Navegación Desktop -->
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <ul>
+        @for (item of navItems; track item.route) {
+          <li>
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Acciones rápidas (Buscar, Perfil, Carrito) -->
+    <div class="header-actions">
+      <button type="button" class="icon-btn" aria-label="Buscar joyas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <a routerLink="/cuenta" class="icon-btn hide-on-xs" aria-label="Mi cuenta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+
+      <a routerLink="/carrito" class="icon-btn cart-btn" aria-label="Bolsa de compras">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        @if (cartCount() > 0) {
+          <span class="cart-badge">{{ cartCount() }}</span>
+        }
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Overlay oscuro para móvil -->
+@if (isMobileMenuOpen()) {
+  <div class="mobile-backdrop" (click)="closeMobileMenu()"></div>
+}
+
+<!-- Cajón lateral móvil (Drawer) -->
+<aside class="mobile-drawer" [class.open]="isMobileMenuOpen()" aria-label="Menú móvil">
+  <div class="drawer-header">
+    <span class="drawer-title">MENÚ</span>
+    <button type="button" class="icon-btn" aria-label="Cerrar menú" (click)="closeMobileMenu()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="drawer-nav">
+    <ul>
+      @for (item of navItems; track item.route) {
+        <li>
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+            (click)="closeMobileMenu()"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="drawer-footer">
+    <a routerLink="/cuenta" (click)="closeMobileMenu()">Mi Cuenta</a>
+    <a routerLink="/nosotros" (click)="closeMobileMenu()">Garantía y Certificación</a>
+  </div>
+</aside>

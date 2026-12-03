@@ -1,0 +1,204 @@
+<section class="contact-page">
+  <!-- Encabezado de página -->
+  <header class="contact-hero">
+    <div class="container">
+      <span class="eyebrow">Atención Personalizada • Fine Jewelry</span>
+      <h1>Contáctanos</h1>
+      <p class="subtitle">
+        Visítanos en nuestra boutique en New Jersey o escríbenos para asesorarte con nuestras piezas en oro de 14kt y envíos asegurados a todo Estados Unidos.
+      </p>
+    </div>
+  </header>
+
+  <!-- Cinta de destacados rápidos -->
+  <div class="highlights-bar">
+    <div class="container highlights-grid">
+      <div class="highlight-item">
+        <span class="highlight-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+        </span>
+        <div>
+          <strong>Shipments Throughout the USA</strong>
+          <span>Envíos asegurados a todo Estados Unidos</span>
+        </div>
+      </div>
+
+      <div class="highlight-item">
+        <span class="highlight-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="6 3 18 3 22 9 12 22 2 9 6 3"></polygon>
+            <line x1="2" y1="9" x2="22" y2="9"></line>
+          </svg>
+        </span>
+        <div>
+          <strong>Garments in 14kt Gold</strong>
+          <span>Prendas auténticas en oro de 14kt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido principal: Info + Formulario -->
+  <div class="container contact-main">
+    <!-- Columna izquierda: Datos de contacto y ubicación -->
+    <div class="contact-details">
+      <h2>Información de la Tienda</h2>
+      <p class="details-intro">
+        Atendemos consultas en español e inglés sobre disponibilidad, tallas, pedidos especiales y envíos nacionales.
+      </p>
+
+      <div class="info-cards">
+        <!-- Dirección -->
+        <article class="info-card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Ubicación / Location</h3>
+            <p>3700 Bergenline Avenue<br />Union City, New Jersey</p>
+            <a
+              href="https://maps.google.com/?q=3700+Bergenline+Avenue+Union+City+New+Jersey"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-link"
+            >
+              Cómo llegar en Google Maps →
+            </a>
+          </div>
+        </article>
+
+        <!-- Teléfono -->
+        <article class="info-card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Teléfono / Llamadas</h3>
+            <p>
+              <a [href]="storeInfo.phoneHref" class="phone-number">{{ storeInfo.phoneDisplay }}</a>
+            </p>
+            <span class="card-note">Atención directa para pedidos y asesoría</span>
+          </div>
+        </article>
+
+        <!-- Envíos y Calidad -->
+        <article class="info-card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Cobertura y Garantía</h3>
+            <p>Shipments throughout the United States</p>
+            <span class="card-note">Prendas certificadas en oro 14kt (14kt Gold)</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Formulario de consulta -->
+    <div class="contact-form-wrapper">
+      <h2>Envíanos un Mensaje</h2>
+      <p class="form-intro">Completa tus datos y nos pondremos en contacto contigo a la brevedad.</p>
+
+      @if (isSubmitted()) {
+        <div class="success-banner" role="status">
+          <strong>¡Mensaje enviado con éxito!</strong>
+          <p>Gracias por escribirnos. Nuestro equipo te responderá muy pronto.</p>
+          <button type="button" class="reset-btn" (click)="isSubmitted.set(false)">
+            Enviar otra consulta
+          </button>
+        </div>
+      } @else {
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="fullName">Nombre completo *</label>
+            <input
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+              placeholder="Ej. María González"
+            />
+            @if (contactForm.get('fullName')?.touched && contactForm.get('fullName')?.invalid) {
+              <small class="error-msg">Ingresa tu nombre completo.</small>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="correo@ejemplo.com"
+              />
+              @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+                <small class="error-msg">Ingresa un correo válido.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Teléfono (opcional)</label>
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+                placeholder="(201) 000-0000"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Motivo de consulta</label>
+            <select id="subject" formControlName="subject">
+              <option value="Consulta sobre prendas 14kt">Consulta sobre prendas en oro 14kt</option>
+              <option value="Envíos en Estados Unidos">Información de envíos en Estados Unidos</option>
+              <option value="Pedido personalizado">Pedido personalizado o talla</option>
+              <option value="Visita en tienda Union City">Visita en tienda (Union City, NJ)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mensaje *</label>
+            <textarea
+              id="message"
+              rows="4"
+              formControlName="message"
+              placeholder="Cuéntanos qué pieza buscas o cómo podemos ayudarte..."
+            ></textarea>
+            @if (contactForm.get('message')?.touched && contactForm.get('message')?.invalid) {
+              <small class="error-msg">Escribe un mensaje de al menos 10 caracteres.</small>
+            }
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Enviar Consulta
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+
+  <!-- Mapa de ubicación -->
+  <div class="map-section">
+    <iframe
+      title="Ubicación en 3700 Bergenline Avenue, Union City, NJ"
+      src="https://maps.google.com/maps?q=3700%20Bergenline%20Ave,%20Union%20City,%20NJ&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+</section>

@@ -1,0 +1,316 @@
+.home-page {
+  background-color: var(--color-bg, #ffffff);
+  color: var(--color-text, #2c2c2c);
+}
+
+/* =========================================================
+   BANNER PRINCIPAL CON BACKGROUND IMAGE
+   ========================================================= */
+.hero-banner {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(18, 18, 18, 0.84) 0%,
+    rgba(18, 18, 18, 0.62) 55%,
+    rgba(18, 18, 18, 0.38) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #e3c48b;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-quote {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.7;
+    color: #f3efe6;
+    font-style: italic;
+    border-left: 2px solid var(--color-gold, #b5945b);
+    padding-left: 1.1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  background-color: var(--color-gold, #b5945b);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm, 2px);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-gold-hover, #9c7d48);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm, 2px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* =========================================================
+   SECCIÓN DE PRESENTACIÓN DE ARETES
+   ========================================================= */
+.earrings-section {
+  padding: 4.75rem 0 5rem;
+  background-color: var(--color-bg, #ffffff);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 3.25rem;
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold, #b5945b);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  h2 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    color: var(--color-text-muted, #6e6a64);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+}
+
+.earrings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.earring-card {
+  background-color: var(--color-surface, #faf8f5);
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-md, 4px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(181, 148, 91, 0.55);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+
+    .image-frame img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.image-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: #f2efe9;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    z-index: 2;
+    background-color: var(--color-dark, #1a1a1a);
+    color: #f5f2eb;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-sm, 2px);
+  }
+}
+
+.card-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  .card-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold, #b5945b);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  h3 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 1rem;
+    line-height: 1.35;
+  }
+}
+
+.card-footer-row {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .price {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-dark, #1a1a1a);
+  }
+
+  .detail-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-dark, #1a1a1a);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-gold, #b5945b);
+    }
+  }
+}
+
+.section-bottom-cta {
+  margin-top: 3.25rem;
+  text-align: center;
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2rem;
+  background-color: var(--color-dark, #1a1a1a);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm, 2px);
+  transition: background-color 0.25s ease;
+
+  &:hover {
+    background-color: var(--color-gold, #b5945b);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 960px) {
+  .earrings-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .hero-banner {
+    min-height: 68vh;
+  }
+}
+
+@media (max-width: 580px) {
+  .earrings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    a {
+      width: 100%;
+    }
+  }
+}

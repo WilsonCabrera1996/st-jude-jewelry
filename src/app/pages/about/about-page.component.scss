@@ -1,0 +1,395 @@
+.about-page {
+  background-color: var(--color-bg, #ffffff);
+  color: var(--color-text, #2c2c2c);
+}
+
+.section-tag,
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold, #b5945b);
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+/* =========================================================
+   HERO EDITORIAL
+   ========================================================= */
+.about-hero {
+  background-color: var(--color-surface, #faf8f5);
+  border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  padding: 4.75rem 0 4rem;
+  text-align: center;
+
+  h1 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 1.1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-lead {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--color-text-muted, #6e6a64);
+
+    strong {
+      color: var(--color-dark, #1a1a1a);
+      font-weight: 600;
+    }
+  }
+}
+
+/* =========================================================
+   HISTORIA Y PROPUESTA
+   ========================================================= */
+.about-story {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 3.5rem;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  align-items: center;
+
+  h2 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+  }
+
+  p {
+    color: var(--color-text-muted, #6e6a64);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    font-size: 0.98rem;
+
+    strong {
+      color: var(--color-dark, #1a1a1a);
+    }
+  }
+}
+
+.story-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+
+  .badge-pill {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 0.9rem;
+    background-color: var(--color-surface, #faf8f5);
+    border: 1px solid rgba(181, 148, 91, 0.35);
+    color: var(--color-dark, #1a1a1a);
+    border-radius: 999px;
+  }
+}
+
+.story-highlight-box {
+  background-color: var(--color-dark, #1a1a1a);
+  color: #f5f2eb;
+  padding: 0.75rem;
+  border-radius: var(--radius-md, 4px);
+
+  .box-inner {
+    border: 1px solid rgba(181, 148, 91, 0.45);
+    padding: 2.25rem 2rem;
+    border-radius: var(--radius-sm, 2px);
+  }
+
+  .box-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-gold, #b5945b);
+    margin-bottom: 0.6rem;
+  }
+
+  h3 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+  }
+
+  p {
+    color: #d6d0c4;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .highlight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+
+    li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: #f5f2eb;
+
+      &::before {
+        content: '✦';
+        position: absolute;
+        left: 0;
+        color: var(--color-gold, #b5945b);
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
+.btn-gold {
+  display: inline-block;
+  padding: 0.85rem 1.65rem;
+  background-color: var(--color-gold, #b5945b);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm, 2px);
+  transition: background-color 0.25s ease;
+
+  &:hover {
+    background-color: var(--color-gold-hover, #9c7d48);
+  }
+}
+
+/* =========================================================
+   PIEDRAS NATURALES Y DIAMANTES
+   ========================================================= */
+.gemstones-section {
+  background-color: var(--color-surface, #faf8f5);
+  border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  padding: 4.5rem 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+
+  h2 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    color: var(--color-text-muted, #6e6a64);
+    font-size: 0.96rem;
+  }
+}
+
+.gemstones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.gem-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-md, 4px);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-gold, #b5945b);
+  }
+
+  .gem-dot {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    transform: rotate(45deg);
+    margin-bottom: 1.1rem;
+    box-shadow: 0 0 0 4px rgba(181, 148, 91, 0.14);
+  }
+
+  h3 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-dark, #1a1a1a);
+  }
+
+  .gem-en {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-gold, #b5945b);
+    margin: 0.25rem 0 0.85rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted, #6e6a64);
+    line-height: 1.6;
+  }
+}
+
+/* =========================================================
+   ESPECIALIDADES / PILARES
+   ========================================================= */
+.specialties-section {
+  padding: 4.5rem 0;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  padding: 1.75rem 1.5rem;
+  border-top: 2px solid var(--color-gold, #b5945b);
+  background-color: var(--color-surface, #faf8f5);
+
+  .pillar-number {
+    display: block;
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: 1.1rem;
+    color: var(--color-gold, #b5945b);
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--color-dark, #1a1a1a);
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted, #6e6a64);
+    line-height: 1.6;
+  }
+}
+
+/* =========================================================
+   CTA FINAL
+   ========================================================= */
+.about-cta {
+  background-color: var(--color-dark, #1a1a1a);
+  color: #ffffff;
+  padding: 3.5rem 0;
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+
+  h2 {
+    font-family: var(--font-serif, 'Georgia', serif);
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    color: #cfc9be;
+    font-size: 0.95rem;
+  }
+}
+
+.cta-actions {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.btn-primary-light,
+.btn-outline-light {
+  padding: 0.85rem 1.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm, 2px);
+  transition: all 0.25s ease;
+}
+
+.btn-primary-light {
+  background-color: var(--color-gold, #b5945b);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--color-gold-hover, #9c7d48);
+  }
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+
+  &:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .gemstones-grid,
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .cta-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 540px) {
+  .gemstones-grid,
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    width: 100%;
+
+    a {
+      text-align: center;
+    }
+  }
+}

@@ -1,0 +1,104 @@
+<section class="about-page">
+  <!-- Hero Editorial -->
+  <header class="about-hero">
+    <div class="container">
+      <span class="eyebrow">Nuestra Esencia • Fine Jewelry</span>
+      <h1>St Jude Jewelry</h1>
+      <p class="hero-lead">
+        Encontrarás el regalo perfecto en cada detalle: piezas auténticas en <strong>Oro 14kt</strong>, <strong>Diamantes</strong> y una nueva colección con <strong>piedras naturales</strong> diseñada para perdurar.
+      </p>
+    </div>
+  </header>
+
+  <!-- Sección Historia y Propuesta de Valor -->
+  <div class="container about-story">
+    <div class="story-text">
+      <span class="section-tag">Tradición & Elegancia</span>
+      <h2>Joyas que celebran tus momentos más importantes</h2>
+      <p>
+        En <strong>St Jude Jewelry</strong> creemos que una joya no es solo un accesorio, sino un símbolo de afecto, celebración y estilo personal. Por eso seleccionamos cuidadosamente cada prenda para ofrecerte calidad real en <strong>oro de 14kt</strong> y acabados impecables.
+      </p>
+      <p>
+        Ya sea que busques sorprender a alguien especial o consentirte con una pieza única, contamos con una <strong>amplia variedad de anillos</strong>, diseños clásicos y nueva mercancía engastada con piedras naturales auténticas.
+      </p>
+
+      <div class="story-badges">
+        <span class="badge-pill">Oro 14kt Certificado</span>
+        <span class="badge-pill">Diamantes & Piedras Naturales</span>
+        <span class="badge-pill">Servicio de Delivery</span>
+      </div>
+    </div>
+
+    <div class="story-highlight-box">
+      <div class="box-inner">
+        <span class="box-kicker">Nueva Mercancía</span>
+        <h3>Colección con Piedras Naturales</h3>
+        <p>
+          Descubre nuestros nuevos diseños en oro de 14kt combinados con el brillo del diamante y el color natural del zafiro, la esmeralda y el rubí.
+        </p>
+        <ul class="highlight-list">
+          <li>Amplia variedad de anillos para dama y caballero</li>
+          <li>Presentación lista para obsequiar el regalo perfecto</li>
+          <li>Delivery seguro y atención personalizada</li>
+        </ul>
+        <a routerLink="/colecciones" class="btn-gold">Explorar Colecciones</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vitrina de Piedras Naturales y Diamantes -->
+  <section class="gemstones-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Selección Exclusiva</span>
+        <h2>Diamantes y Piedras Naturales</h2>
+        <p>Trabajamos con gemas naturales de gran belleza montadas sobre oro de 14kt.</p>
+      </div>
+
+      <div class="gemstones-grid">
+        @for (stone of naturalStones; track stone.name) {
+          <article class="gem-card">
+            <span class="gem-dot" [style.background-color]="stone.accentColor" aria-hidden="true"></span>
+            <h3>{{ stone.name }}</h3>
+            <span class="gem-en">{{ stone.englishName }}</span>
+            <p>{{ stone.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialidades y Servicios -->
+  <section class="specialties-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nuestras Especialidades</span>
+        <h2>Por qué elegir St Jude Jewelry</h2>
+      </div>
+
+      <div class="pillars-grid">
+        @for (pillar of pillars; track pillar.title; let i = $index) {
+          <article class="pillar-card">
+            <span class="pillar-number">0{{ i + 1 }}</span>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner CTA Final -->
+  <section class="about-cta">
+    <div class="container cta-inner">
+      <div>
+        <h2>¿Buscas el regalo perfecto o un anillo especial?</h2>
+        <p>Visítanos en Union City, NJ o solicita tu pieza con servicio de delivery seguro.</p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/categoria/anillos" class="btn-primary-light">Ver Anillos</a>
+        <a routerLink="/contacto" class="btn-outline-light">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+</section>

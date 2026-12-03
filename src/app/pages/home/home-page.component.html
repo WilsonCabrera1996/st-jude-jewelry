@@ -1,0 +1,66 @@
+<div class="home-page">
+  <!-- Banner principal con background-image y frase de introducción -->
+  <section
+    class="hero-banner"
+    [style.background-image]="'url(' + heroBackgroundImage + ')'"
+    aria-label="Bienvenida a St Jude Jewelry"
+  >
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <span class="hero-eyebrow">St Jude Jewelry • Oro 14kt & Piedras Naturales</span>
+      <h1>Encontrarás el regalo perfecto en cada detalle</h1>
+      <p class="hero-quote">
+        “Piezas auténticas en oro de 14kt, diamantes y piedras naturales pensadas para acompañar tus mejores momentos y enviarse con seguridad a todo Estados Unidos.”
+      </p>
+
+      <div class="hero-actions">
+        <a href="#aretes-presentacion" class="btn-gold">Ver Aretes</a>
+        <a routerLink="/nosotros" class="btn-ghost">Conoce Nuestra Historia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de presentación de 6 aretes -->
+  <section id="aretes-presentacion" class="earrings-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-tag">Selección de Presentación</span>
+        <h2>Aretes en Oro de 14kt</h2>
+        <p>
+          Una primera muestra de nuestros aretes con acabados finos y piedras naturales. Visítanos en 3700 Bergenline Ave, Union City, NJ o consulta por delivery.
+        </p>
+      </div>
+
+      <div class="earrings-grid">
+        @for (earring of featuredEarrings(); track earring.id) {
+          <article class="earring-card">
+            <div class="image-frame">
+              @if (earring.badge) {
+                <span class="card-badge">{{ earring.badge }}</span>
+              }
+              <img
+                [src]="earring.imagePath"
+                [alt]="earring.name"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="card-body">
+              <span class="card-meta">{{ earring.material }} • {{ earring.stoneOrDetail }}</span>
+              <h3>{{ earring.name }}</h3>
+              <div class="card-footer-row">
+                <span class="price">{{ formatPrice(earring.price) }}</span>
+                <a routerLink="/contacto" class="detail-link">Consultar →</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="section-bottom-cta">
+        <a routerLink="/colecciones" class="btn-dark">Ver Todas las Colecciones</a>
+      </div>
+    </div>
+  </section>
+</div>
